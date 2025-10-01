@@ -1,0 +1,10 @@
+<?xml version="1.0"?> 
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- description => assembly of all arm urdfs -->
+
+    <xacro:include filename="materials.xacro"/>
+    <xacro:include filename="arm_only.xacro"/>
+    <xacro:include filename="arm_gazebo.xacro"/>
+
+</robot> 

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>  <!--It will tell vscode that this is urdf file  -->
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- description => main urdf file -> assembly of all urdfs -->
+
+    <!-- give absolute path if in other directory -->
+    <xacro:include filename="materials.xacro"/>
+    <xacro:include filename="diffBot_base.xacro"/>
+    <xacro:include filename="diffBot_gazebo.xacro"/>
+    <xacro:include filename="camera.xacro"/>
+    <xacro:include filename="diffBot_ros2_control.xacro"/>
+
+   <!-- If don't want robotic arm on car, then comment everything below -->
+
+    <!-- <xacro:include filename="only_arm.xacro"/>
+    <xacro:include filename="arm_gazebo.xacro"/>
+
+    <joint name="mobile_base_arm_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="arm_base_link"/>
+        <origin xyz="${base_length/4.0} 0.0 ${base_height}" rpy="0.0 0.0 0.0"/>.
+    </joint> -->
+
+    <!-- //////////////     Till here    ////////////// -->
+
+</robot>  

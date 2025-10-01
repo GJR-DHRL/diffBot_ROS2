@@ -1,0 +1,23 @@
+<launch>
+
+    <!-- file paths -->
+    <let name="urdf_path" value="$(find-pkg-share diffBot_description)/urdf/diffBot.xacro" />
+
+    <let name="rviz_config_path" value="$(find-pkg-share diffBot_description)/rviz/diffBot_config.rviz" />
+ 
+    <!-- nodes -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+    </node>
+
+    <node pkg="controller_manager" exec="ros2_control_node" args="--ros-args --params-file /home/dhrl/diffBot_ws/src/diffBot_bringup/config/diffBot_controllers.yaml" />
+
+        <!-- <param from="$(find-pkg-share diffBot_bringup)/config/diffBot_controllers.yaml"/> -->
+
+    <node pkg="controller_manager" exec="spawner" args="joint_state_broadcaster" /> 
+
+    <node pkg="controller_manager" exec="spawner" args="differential_drive_controller" /> 
+
+    <node pkg="rviz2" exec="rviz2" output="screen" args="-d $(var rviz_config_path)" />
+
+</launch>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?> 
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- description => ros2_control diff drive controllers plug-in -->
+
+    <ros2_control name="MobileBaseHardwareInterface" type="system">
+    <!-- type => system == sensors + actuators | type => sensor == to read one sensor | type => actuator == control one actuator -->
+
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+            <param name="calculate_dynamics">true</param>
+        </hardware>
+
+        <joint name="base_left_wheel_joint">
+            <!-- command_interface == what we want to give as output -->
+            <command_interface name="velocity"/>
+            <!-- state_interface == what we want to receive, for closed loop/ wants feedback -->
+            <state_interface name="velocity"/>
+            <state_interface name="position"/>
+        </joint>
+        
+        <joint name="base_right_wheel_joint">
+            <!-- command_interface == what we want to give as output -->
+            <command_interface name="velocity"/>
+            <!-- state_interface == for closed loop/ wants feedback -->
+            <state_interface name="velocity"/>
+            <state_interface name="position"/>
+        </joint>
+    </ros2_control>
+
+</robot>
